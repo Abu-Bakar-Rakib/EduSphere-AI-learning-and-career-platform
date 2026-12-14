@@ -43,6 +43,7 @@ jobs:
         run: |
           python manage.py check
           python manage.py migrate --noinput
+          python manage.py seed_admin
           python manage.py seed_catalog
 
       - name: Start Django server & run E2E test suite
