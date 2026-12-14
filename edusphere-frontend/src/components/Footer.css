@@ -1,0 +1,182 @@
+/* =========================================================
+   EduSphere LMS — Minimized Modern Footer
+   ========================================================= */
+
+.ed-footer {
+  width: 100%;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 22px 0;
+  margin-top: auto;
+  transition: background-color var(--transition-normal), border-color var(--transition-normal);
+}
+
+.ed-footer-container {
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 170px 0 24px;
+}
+
+.ed-footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* Brand & Copyright */
+.ed-footer-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ed-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-main);
+  transition: opacity var(--transition-fast);
+}
+
+.ed-footer-logo:hover {
+  opacity: 0.9;
+}
+
+.ed-brand-logo.small {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.ed-brand-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.ed-brand-accent {
+  background: linear-gradient(135deg, var(--primary) 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ed-footer-dot {
+  color: var(--text-muted);
+  opacity: 0.4;
+  font-size: 0.9rem;
+}
+
+.ed-copyright {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Nav Links */
+.ed-footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ed-footer-nav a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.ed-footer-nav a:hover {
+  color: var(--primary);
+}
+
+/* Socials */
+.ed-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ed-footer-socials a,
+.ed-social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.ed-footer-socials a svg,
+.ed-social-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  color: inherit;
+  transition: all var(--transition-fast);
+}
+
+.ed-footer-socials a:hover,
+.ed-social-btn:hover {
+  background: var(--primary-light) !important;
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.22);
+}
+
+.ed-footer-socials a:hover svg,
+.ed-social-btn:hover svg {
+  stroke: var(--primary) !important;
+  color: var(--primary) !important;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .ed-footer {
+    padding-bottom: 84px;
+    /* Ensure floating AI Advisor on mobile never overlaps footer content */
+  }
+
+  .ed-footer-container {
+    padding: 0 20px;
+  }
+
+  .ed-footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .ed-footer-brand-wrap {
+    justify-content: center;
+  }
+
+  .ed-footer-nav {
+    justify-content: center;
+    gap: 16px;
+  }
+}

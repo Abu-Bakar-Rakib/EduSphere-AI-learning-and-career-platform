@@ -1,0 +1,56 @@
+# ==========================================================================
+# EduSphere — Root .gitignore (Django Backend + React/Vite Frontend)
+# ==========================================================================
+
+# --- Environment & Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Python / Django (edusphere-backend) ---
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.installed.cfg
+*.egg
+*.sqlite3
+*.sqlite3-journal
+edusphere-backend/db.sqlite3
+edusphere-backend/staticfiles/
+edusphere-backend/media/
+*.pdf
+
+# --- Node / React / Vite (edusphere-frontend) ---
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Graphify Knowledge Graph Cache ---
+graphify-out/
+.graphify*
+
+# --- IDE & OS Files ---
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db

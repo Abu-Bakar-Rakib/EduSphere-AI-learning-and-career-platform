@@ -1,0 +1,120 @@
+.admin-reports {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ================= CONTROLS ================= */
+
+.report-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.report-controls input {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bg-muted);
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.report-controls button {
+  background: linear-gradient(135deg, #38bdf8, #2563eb);
+  color: #020617;
+  font-weight: 700;
+}
+
+/* ================= GRID ================= */
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ================= CARD ================= */
+
+.report-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-muted);
+  border-radius: 16px;
+  padding: 20px;
+  transition: transform 0.2s ease;
+}
+
+.report-card:hover {
+  transform: translateY(-4px);
+}
+
+.report-card h4 {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.report-card p {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+/* ================= PRINT STYLES ================= */
+
+.print-only-header {
+  display: none;
+}
+
+@media print {
+
+  /* Hide UI elements */
+  .report-controls,
+  .admin-reports>h2,
+  .navbar,
+  .sidebar,
+  button {
+    display: none !important;
+  }
+
+  .print-only-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #000;
+  }
+
+  .print-only-header h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  .admin-reports {
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+  }
+
+  .report-grid {
+    display: block !important;
+    /* Stack for print if needed or keep grid */
+  }
+
+  .report-card {
+    border: 1px solid #ddd !important;
+    break-inside: avoid;
+    margin-bottom: 15px;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .report-card h4 {
+    color: #444 !important;
+  }
+
+  .report-card p {
+    color: #000 !important;
+  }
+}

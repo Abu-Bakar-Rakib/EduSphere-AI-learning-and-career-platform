@@ -1,0 +1,63 @@
+/* =========================================================
+   Teacher EducationModal.css — Scoped
+   ========================================================= */
+
+.teacher-edu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2100;
+  padding: 16px;
+  animation: eduFadeIn 0.2s ease-out;
+}
+
+@keyframes eduFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.teacher-edu-modal {
+  width: 100%;
+  max-width: 540px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 20px;
+  padding: 28px;
+  color: var(--text-main, #0f172a);
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.15);
+}
+
+body.dark .teacher-edu-modal {
+  background: #0f172a;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+}
+
+.modal-title-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modal-title-with-icon .header-icon {
+  color: #2563eb;
+}
+
+body.dark .modal-title-with-icon .header-icon {
+  color: #38bdf8;
+}
+
+.modal-title-with-icon h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}

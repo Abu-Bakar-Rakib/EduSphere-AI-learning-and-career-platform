@@ -1,0 +1,156 @@
+.teacher-lectures-page {
+  padding-top: 120px;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-main);
+  padding-inline: 40px;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--bg-muted);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-muted);
+}
+
+/* ================= LECTURE LIST ================= */
+
+.lecture-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ================= LECTURE CARD ================= */
+
+.lecture-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-muted);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.2s ease, border 0.2s ease;
+}
+
+/* ================= ORDER ================= */
+
+.order {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+/* ================= INFO ================= */
+
+.lecture-info {
+  flex: 1;
+  margin-left: 14px;
+}
+
+.lecture-info h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.lecture-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ================= ACTIONS ================= */
+
+.lecture-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.lecture-actions button {
+  background: var(--bg-muted);
+  border: 1px solid var(--bg-muted);
+  color: var(--text-main);
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: background 0.2s ease, border 0.2s ease;
+}
+
+.lecture-actions button:hover {
+  background: var(--bg-surface);
+}
+
+/* ================= DELETE BUTTON ================= */
+
+.lecture-actions .delete-btn {
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.lecture-actions .delete-btn:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+/* ================= NOTIFICATIONS ================= */
+
+.notification {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  border-radius: 8px;
+  z-index: 2000;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideDown 0.3s ease forwards;
+}
+
+.notification.success {
+  background: #10b981;
+  color: white;
+}
+
+.notification.error {
+  background: #ef4444;
+  color: white;
+}
+
+@keyframes slideDown {
+  from {
+    top: -50px;
+    opacity: 0;
+  }
+
+  to {
+    top: 80px;
+    opacity: 1;
+  }
+}

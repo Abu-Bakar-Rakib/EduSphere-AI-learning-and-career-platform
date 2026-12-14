@@ -1,0 +1,216 @@
+/* =========================================================
+   Education.css — Scoped Modern Education Modal & Form
+   ========================================================= */
+
+.edu-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2100;
+  padding: 16px;
+  animation: eduModalFadeIn 0.2s ease-out;
+}
+
+@keyframes eduModalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.edu-modal {
+  width: 100%;
+  max-width: 540px;
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 18px;
+  padding: 28px;
+  color: var(--text-main, #0f172a);
+  box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+body.dark .edu-modal {
+  background: #0f172a;
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.edu-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.edu-form-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.edu-form-title-group .edu-icon {
+  color: #2563eb;
+}
+
+body.dark .edu-form-title-group .edu-icon {
+  color: #38bdf8;
+}
+
+.edu-form-title-group h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.edu-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #64748b);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edu-close-btn:hover {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--text-main, #0f172a);
+}
+
+body.dark .edu-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+}
+
+.edu-form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.edu-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.edu-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 480px) {
+  .edu-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.edu-form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main, #1e293b);
+}
+
+body.dark .edu-form-group label {
+  color: #cbd5e1;
+}
+
+.edu-form-group input,
+.edu-form-group select {
+  width: 100%;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--text-main, #0f172a);
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+body.dark .edu-form-group input,
+body.dark .edu-form-group select {
+  background: #020617;
+  border-color: #1e293b;
+  color: #f8fafc;
+}
+
+.edu-form-group input:focus,
+.edu-form-group select:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+body.dark .edu-form-group input:focus,
+body.dark .edu-form-group select:focus {
+  border-color: #38bdf8;
+  background: #020617;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+.edu-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.edu-form-actions .btn-cancel {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: transparent;
+  color: var(--text-muted, #64748b);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edu-form-actions .btn-cancel:hover {
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--text-main, #0f172a);
+}
+
+body.dark .edu-form-actions .btn-cancel {
+  border-color: #334155;
+  color: #94a3b8;
+}
+
+body.dark .edu-form-actions .btn-cancel:hover {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+.edu-form-actions .btn-save {
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  transition: all 0.2s ease;
+}
+
+.edu-form-actions .btn-save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+}

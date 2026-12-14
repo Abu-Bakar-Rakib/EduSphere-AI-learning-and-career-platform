@@ -1,0 +1,579 @@
+/* =========================================================
+   EduSphere LMS — Unified Design System & Theme Tokens
+   ========================================================= */
+
+:root {
+  /* ================= LIGHT THEME ================= */
+  --bg-main: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f1f5f9;
+  --bg-muted: #f1f5f9;
+  --bg-overlay: rgba(248, 250, 252, 0.95);
+  --bg-glass: rgba(255, 255, 255, 0.85);
+
+  --border: #cbd5e1;
+  --border-light: #e2e8f0;
+  --border-hover: rgba(99, 102, 241, 0.5);
+
+  --text-main: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+  --text-primary: #0f172a;
+  --text-tertiary: #64748b;
+
+  --border-color: rgba(148, 163, 184, 0.25);
+  --bg-primary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: rgba(79, 70, 229, 0.08);
+  --primary-text: #ffffff;
+
+  --accent-cyan: #0284c7;
+  --accent-purple: #7c3aed;
+  --accent-emerald: #059669;
+  --accent-amber: #d97706;
+  --accent-rose: #e11d48;
+
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #06b6d4 100%);
+  --secondary-gradient: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  --hero-glow: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 60%);
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 35px -5px rgba(0, 0, 0, 0.12), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-glow: 0 0 25px rgba(99, 102, 241, 0.25);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --nav-height: 72px;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-smooth: 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ================= DARK THEME ================= */
+body.dark {
+  --bg-main: #070b14;
+  --bg-surface: #0b1326;
+  --bg-elevated: #111a36;
+  --bg-card: #0c152b;
+  --bg-card-hover: #131e3d;
+  --bg-muted: #172344;
+  --bg-overlay: rgba(7, 11, 20, 0.95);
+  --bg-glass: rgba(11, 19, 38, 0.85);
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.04);
+  --border-hover: rgba(99, 102, 241, 0.5);
+
+  --text-main: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-inverse: #070b14;
+  --text-primary: #f8fafc;
+  --text-tertiary: #94a3b8;
+
+  --border-color: rgba(255, 255, 255, 0.08);
+  --bg-primary: #070b14;
+  --bg-tertiary: #172344;
+
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-light: rgba(99, 102, 241, 0.15);
+  --primary-text: #ffffff;
+
+  --accent-cyan: #38bdf8;
+  --accent-purple: #a855f7;
+  --accent-emerald: #34d399;
+  --accent-amber: #fbbf24;
+  --accent-rose: #f43f5e;
+
+  --primary-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #06b6d4 100%);
+  --secondary-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  --hero-glow: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.22) 0%, transparent 70%);
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 14px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 12px 30px -4px rgba(0, 0, 0, 0.55), 0 4px 8px -2px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 24px 45px -8px rgba(0, 0, 0, 0.7), 0 10px 15px -5px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.35);
+}
+
+/* ================= SLEEK THEMED SCROLLBAR ================= */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) var(--bg-main);
+}
+
+html.dark,
+body.dark {
+  scrollbar-color: rgba(255, 255, 255, 0.2) #070b14;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-main);
+}
+
+body.dark ::-webkit-scrollbar-track {
+  background: #070b14;
+}
+
+body.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid #070b14;
+}
+
+body.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
+}
+
+/* ================= RESET & CORE SETUP ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-content {
+  padding-top: var(--nav-height);
+  min-height: calc(100vh - var(--nav-height));
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* ================= TYPOGRAPHY ================= */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h3 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ================= GLOBAL LINKS ================= */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color var(--transition-fast);
+}
+
+/* ONLY plain text links change text color on hover.
+   Buttons, cards, badges, and action triggers must NEVER have their text color overwritten by a:hover! */
+a:not([class*="btn"]):not([class*="button"]):not([class*="cta"]):not([class*="card"]):not([class*="pill"]):not([class*="badge"]):not([class*="tag"]):not([class*="chip"]):hover {
+  color: var(--primary);
+}
+
+/* ================= UNIVERSAL BUTTON SYSTEM & HOVER CONTRAST ================= */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: all var(--transition-normal);
+}
+
+/* Default unstyled action button */
+button:not([class]) {
+  border-radius: var(--radius-full);
+  padding: 10px 20px;
+  background: var(--primary);
+  color: #ffffff;
+}
+
+button:not([class]):hover {
+  background: var(--primary-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Primary, gradient, and solid action buttons across the project keep crisp white text in both light and dark themes */
+.btn-primary,
+.btn-primary-gradient,
+.ed-btn-primary,
+.modal-cta-btn,
+.wheel-cta-btn,
+.action-btn-primary,
+.cd-btn-enroll,
+.cd-btn-cert,
+.tc-btn-create,
+.cert-btn-primary,
+.dash-btn-primary,
+.t-btn-primary,
+.qp-btn-cert,
+.create-profile-submit-btn,
+.ed-hero-search-submit,
+.mentors-btn-primary,
+.btn-view-profile,
+[class*="btn-primary"],
+[class*="-btn-primary"],
+[class*="modal-cta"],
+[class*="wheel-cta"],
+a.btn-primary,
+a.ed-btn-primary,
+a.modal-cta-btn,
+a[class*="btn-primary"],
+a[class*="btn-enroll"] {
+  color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.btn-primary-gradient:hover,
+.ed-btn-primary:hover,
+.modal-cta-btn:hover,
+.modal-cta-btn:focus-visible,
+.wheel-cta-btn:hover,
+.wheel-cta-btn:focus-visible,
+.action-btn-primary:hover,
+.cd-btn-enroll:hover,
+.cd-btn-cert:hover,
+.tc-btn-create:hover,
+.cert-btn-primary:hover,
+.dash-btn-primary:hover,
+.t-btn-primary:hover,
+.qp-btn-cert:hover,
+.create-profile-submit-btn:hover,
+.ed-hero-search-submit:hover,
+.mentors-btn-primary:hover,
+.btn-view-profile:hover,
+[class*="btn-primary"]:hover,
+[class*="-btn-primary"]:hover,
+[class*="modal-cta"]:hover,
+[class*="wheel-cta"]:hover,
+a.btn-primary:hover,
+a.ed-btn-primary:hover,
+a.modal-cta-btn:hover,
+a[class*="btn-primary"]:hover,
+a[class*="btn-enroll"]:hover {
+  color: #ffffff !important;
+}
+
+/* Ensure nested spans and SVG icons in primary buttons remain crisp white */
+.btn-primary span,
+.btn-primary svg,
+.btn-primary:hover span,
+.btn-primary:hover svg,
+.ed-btn-primary span,
+.ed-btn-primary svg,
+.ed-btn-primary:hover span,
+.ed-btn-primary:hover svg,
+.modal-cta-btn span,
+.modal-cta-btn svg,
+.modal-cta-btn:hover span,
+.modal-cta-btn:hover svg,
+.wheel-cta-btn span,
+.wheel-cta-btn svg,
+.wheel-cta-btn:hover span,
+.wheel-cta-btn:hover svg,
+.btn-view-profile span,
+.btn-view-profile svg,
+.btn-view-profile:hover span,
+.btn-view-profile:hover svg,
+.cd-btn-enroll span,
+.cd-btn-enroll svg,
+.cd-btn-enroll:hover span,
+.cd-btn-enroll:hover svg,
+.cd-btn-cert span,
+.cd-btn-cert svg,
+.cd-btn-cert:hover span,
+.cd-btn-cert:hover svg,
+[class*="btn-primary"] span,
+[class*="btn-primary"] svg,
+[class*="btn-primary"]:hover span,
+[class*="btn-primary"]:hover svg,
+[class*="modal-cta"] span,
+[class*="modal-cta"] svg,
+[class*="modal-cta"]:hover span,
+[class*="modal-cta"]:hover svg,
+[class*="wheel-cta"] span,
+[class*="wheel-cta"] svg,
+[class*="wheel-cta"]:hover span,
+[class*="wheel-cta"]:hover svg,
+a.btn-primary span,
+a.btn-primary svg,
+a.btn-primary:hover span,
+a.btn-primary:hover svg,
+a.ed-btn-primary span,
+a.ed-btn-primary svg,
+a.ed-btn-primary:hover span,
+a.ed-btn-primary:hover svg,
+a.modal-cta-btn span,
+a.modal-cta-btn svg,
+a.modal-cta-btn:hover span,
+a.modal-cta-btn:hover svg,
+a[class*="btn-primary"] span,
+a[class*="btn-primary"] svg,
+a[class*="btn-primary"]:hover span,
+a[class*="btn-primary"]:hover svg,
+a[class*="btn-enroll"] span,
+a[class*="btn-enroll"] svg,
+a[class*="btn-enroll"]:hover span,
+a[class*="btn-enroll"]:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Surface, Outline & Secondary Buttons - ensure crystal-clear text & boundaries in both light and dark modes */
+.btn-secondary,
+.btn-outline,
+.ed-btn-outline,
+.btn-mentor-courses,
+.modal-exit-btn,
+.path-cat-btn,
+.path-view-btn,
+.wheel-nav-btn,
+.ed-social-btn,
+.btn-cancel,
+.ed-quick-tag-pill,
+.ed-page-num,
+a.btn-secondary,
+a.btn-outline,
+a.ed-btn-outline,
+a.ed-social-btn {
+  color: var(--text-main) !important;
+  background: var(--bg-surface) !important;
+  border: 1.5px solid var(--border) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.modal-exit-btn svg {
+  color: var(--text-main) !important;
+  stroke: currentColor !important;
+}
+
+.modal-exit-btn:hover {
+  background: rgba(239, 68, 68, 0.1) !important;
+  border-color: rgba(239, 68, 68, 0.5) !important;
+  color: #ef4444 !important;
+}
+
+.modal-exit-btn:hover svg {
+  color: #ef4444 !important;
+  stroke: #ef4444 !important;
+}
+
+.path-cat-btn {
+  color: var(--text-secondary) !important;
+}
+
+.path-cat-btn:hover {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  background: var(--primary-light) !important;
+}
+
+.path-cat-btn.active {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+}
+
+.path-view-btn {
+  color: var(--text-secondary) !important;
+}
+
+.path-view-btn:hover {
+  color: var(--primary) !important;
+  background: var(--primary-light) !important;
+}
+
+.path-view-btn.active {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
+}
+
+.wheel-nav-btn {
+  color: var(--text-main) !important;
+  background: var(--bg-surface) !important;
+  border: 1.5px solid var(--border) !important;
+}
+
+.wheel-nav-btn svg {
+  color: var(--text-main) !important;
+  stroke: currentColor !important;
+}
+
+.wheel-nav-btn:hover {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #ffffff !important;
+}
+
+.wheel-nav-btn:hover svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.ed-btn-outline:hover,
+.btn-outline:hover,
+.btn-secondary:hover,
+.btn-mentor-courses:hover,
+.ed-social-btn:hover,
+.btn-cancel:hover,
+.ed-quick-tag-pill:hover,
+a.ed-btn-outline:hover,
+a.btn-outline:hover,
+a.btn-secondary:hover,
+a.ed-social-btn:hover {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  background: var(--primary-light) !important;
+}
+
+.ed-btn-outline:hover svg,
+.btn-outline:hover svg,
+.btn-secondary:hover svg,
+.btn-mentor-courses:hover svg,
+.ed-social-btn:hover svg,
+a.ed-btn-outline:hover svg,
+a.btn-outline:hover svg,
+a.btn-secondary:hover svg,
+a.ed-social-btn:hover svg {
+  color: var(--primary) !important;
+  stroke: currentColor !important;
+}
+
+.ed-btn-ghost:hover,
+a.ed-btn-ghost:hover {
+  color: var(--primary) !important;
+  background: var(--primary-light) !important;
+}
+
+/* ================= CARDS & UTILITIES ================= */
+.card,
+.ed-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+.card:hover,
+.ed-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+/* Glassmorphic Container Utility */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

@@ -1,0 +1,29 @@
+:root {
+  font-family: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+}
+
+html.dark,
+body.dark {
+  color-scheme: dark;
+}
+
+html:not(.dark),
+body:not(.dark) {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Base button styles if any remain */
+button {
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+}

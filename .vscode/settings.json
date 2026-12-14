@@ -1,0 +1,3 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/edusphere-backend/venv/Scripts/python.exe"
+}

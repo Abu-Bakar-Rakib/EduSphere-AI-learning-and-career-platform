@@ -1,0 +1,383 @@
+/* =========================================================
+   EduSphere LMS — Gamification, Streak & Badges Styling
+   ========================================================= */
+
+/* STREAK PILL IN NAVBAR */
+.gm-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #d97706;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+body.dark .gm-streak-pill {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+
+.gm-streak-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+}
+
+.gm-streak-pill.active {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(245, 158, 11, 0.18));
+  border-color: #f59e0b;
+}
+
+.gm-flame-icon {
+  color: #f59e0b;
+}
+
+.gm-flame-icon.burning {
+  color: #ef4444;
+  animation: gm-flicker 1.8s infinite alternate ease-in-out;
+}
+
+@keyframes gm-flicker {
+  0% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.5)); }
+  50% { transform: scale(1.1) rotate(2deg); filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.7)); }
+  100% { transform: scale(1) rotate(-1deg); filter: drop-shadow(0 0 2px rgba(239, 68, 68, 0.5)); }
+}
+
+.gm-streak-count {
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+/* ================= ACTIVITY HEATMAP ================= */
+.gm-heatmap-card {
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+body.dark .gm-heatmap-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.gm-heatmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.gm-heatmap-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gm-heatmap-title h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main, #0f172a);
+  margin: 0;
+}
+
+body.dark .gm-heatmap-title h4 {
+  color: #f8fafc;
+}
+
+.gm-icon-blue { color: #2563eb; }
+body.dark .gm-icon-blue { color: #38bdf8; }
+
+.gm-icon-orange { color: #f59e0b; }
+.gm-icon-gold { color: #d97706; }
+body.dark .gm-icon-gold { color: #fbbf24; }
+
+.gm-streak-stats {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gm-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: var(--bg-main, #f8fafc);
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--text-muted, #64748b);
+}
+
+body.dark .gm-stat-pill {
+  background: #0f172a;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+.gm-stat-pill strong {
+  color: var(--text-main, #0f172a);
+}
+
+body.dark .gm-stat-pill strong {
+  color: #ffffff;
+}
+
+.gm-heatmap-grid-scroll {
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.gm-heatmap-grid {
+  display: flex;
+  gap: 4px;
+}
+
+.gm-heatmap-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gm-heatmap-cell {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  transition: transform 0.15s ease;
+}
+
+.gm-heatmap-cell:hover {
+  transform: scale(1.3);
+  z-index: 10;
+}
+
+.gm-heatmap-cell.level-0 {
+  background: rgba(148, 163, 184, 0.15);
+}
+
+body.dark .gm-heatmap-cell.level-0 {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.gm-heatmap-cell.level-1 {
+  background: #86efac;
+}
+
+body.dark .gm-heatmap-cell.level-1 {
+  background: #065f46;
+}
+
+.gm-heatmap-cell.level-2 {
+  background: #22c55e;
+}
+
+body.dark .gm-heatmap-cell.level-2 {
+  background: #059669;
+}
+
+.gm-heatmap-cell.level-3 {
+  background: #15803d;
+}
+
+body.dark .gm-heatmap-cell.level-3 {
+  background: #10b981;
+}
+
+.gm-heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  margin-top: 12px;
+}
+
+.gm-legend-text {
+  font-size: 0.75rem;
+  color: var(--text-muted, #64748b);
+  margin: 0 4px;
+}
+
+/* ================= BADGES & TROPHIES ================= */
+.gm-badges-card {
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+body.dark .gm-badges-card {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.gm-badges-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.gm-badges-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gm-badges-title-wrap h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main, #0f172a);
+  margin: 0 0 2px;
+}
+
+body.dark .gm-badges-title-wrap h4 {
+  color: #f8fafc;
+}
+
+.gm-badges-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted, #64748b);
+  margin: 0;
+}
+
+.gm-progress-bar-wrap {
+  width: 140px;
+  height: 8px;
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.gm-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #10b981);
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+.gm-badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.gm-badge-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border, #e2e8f0);
+  background: var(--bg-main, #f8fafc);
+  transition: all 0.2s ease;
+}
+
+body.dark .gm-badge-item {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.gm-badge-item.unlocked {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(16, 185, 129, 0.03));
+}
+
+body.dark .gm-badge-item.unlocked {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(16, 185, 129, 0.05));
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.gm-badge-item.locked {
+  opacity: 0.6;
+  filter: grayscale(0.8);
+}
+
+.gm-badge-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #d97706;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+body.dark .gm-badge-icon-box {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+}
+
+.gm-badge-item.locked .gm-badge-icon-box {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+}
+
+.gm-lock-overlay {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #64748b;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gm-badge-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.gm-badge-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.gm-badge-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-main, #0f172a);
+}
+
+body.dark .gm-badge-name {
+  color: #f8fafc;
+}
+
+.gm-check-icon {
+  color: #10b981;
+}
+
+.gm-badge-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted, #64748b);
+  line-height: 1.35;
+  margin: 0 0 4px;
+}
+
+.gm-unlocked-date {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #10b981;
+}
