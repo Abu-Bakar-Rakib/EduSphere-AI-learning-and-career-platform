@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
+import { SlidersHorizontal, RotateCcw, Tag, DollarSign } from "lucide-react";
 import { fetchCategories } from "../services/courseService";
-import "./Filters.css"; // Don't forget to import the CSS!
+import "./Filters.css";
 
-const Filters = ({ filters, setFilters }) => {
+const PRICE_TIERS = [
+  { label: "All Prices", min: "", max: "" },
+  { label: "Free", min: "0", max: "0" },
+  { label: "Under $50", min: "", max: "50" },
+  { label: "$50 – $150", min: "50", max: "150" },
+];
+
+const Filters = ({ filters, setFilters, onReset }) => {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
@@ -19,64 +27,110 @@ const Filters = ({ filters, setFilters }) => {
     }
   };
 
-  return (
-    <aside className="filters">
-      <h3>Filter Courses</h3>
+  const hasFilters = Boolean(filters.category || filters.minPrice || filters.maxPrice);
 
-      {/* CATEGORY */}
-      <div>
-        <label>Category</label>
-        <select
-          value={filters.category}
-          onChange={(e) => setFilters({ ...filters, category: e.target.value })}
-          style={{ marginTop: "12px" }}
-        >
-          <option value="">All Categories</option>
-          {categories.map((cat) => (
-            <option key={cat} value={cat}>
-              {cat}
-            </option>
-          ))}
-        </select>
+  const isTierActive = (tier) =>
+    String(filters.minPrice) === String(tier.min) &&
+    String(filters.maxPrice) === String(tier.max);
+
+  return (
+    <aside className="filters-panel">
+      <div className="filters-header">
+        <div className="filters-title">
+          <SlidersHorizontal size={16} />
+          <h3>Refine Results</h3>
+        </div>
+        {hasFilters && onReset && (
+          <button
+            type="button"
+            className="filters-reset-link"
+            onClick={onReset}
+            title="Clear all filters"
+          >
+            <RotateCcw size={12} />
+            <span>Reset</span>
+          </button>
+        )}
       </div>
 
-      {/* PRICE RANGE (Dynamic Grid Layout) */}
-      <div>
-        <label style={{ marginBottom: "12px", display: "block" }}>
-          Price Range
-        </label>
-        <div className="price-group">
-          <input
-            type="number"
-            placeholder="Min"
-            value={filters.minPrice}
-            onChange={(e) =>
-              setFilters({ ...filters, minPrice: e.target.value })
-            }
-          />
-          <input
-            type="number"
-            placeholder="Max"
-            value={filters.maxPrice}
-            onChange={(e) =>
-              setFilters({ ...filters, maxPrice: e.target.value })
-            }
-          />
+      {/* CATEGORY LIST */}
+      <div className="filter-section">
+        <div className="filter-section-label">
+          <Tag size={13} />
+          <span>Category</span>
+        </div>
+        <div className="filter-cat-list">
+          <button
+            type="button"
+            className={`filter-cat-item ${filters.category === "" ? "active" : ""}`}
+            onClick={() => setFilters({ ...filters, category: "" })}
+          >
+            <span className="cat-dot" />
+            <span>All Categories</span>
+          </button>
+          {categories.map((cat) => (
+            <button
+              type="button"
+              key={cat}
+              className={`filter-cat-item ${filters.category === cat ? "active" : ""}`}
+              onClick={() => setFilters({ ...filters, category: cat })}
+            >
+              <span className="cat-dot" />
+              <span>{cat}</span>
+            </button>
+          ))}
         </div>
       </div>
 
-      {/* SORT */}
-      <div>
-        <label>Sort By</label>
-        <select
-          value={filters.sort}
-          onChange={(e) => setFilters({ ...filters, sort: e.target.value })}
-          style={{ marginTop: "12px" }}
-        >
-          <option value="">Recommended</option>
-          <option value="price,asc">Price: Low to High</option>
-          <option value="price,desc">Price: High to Low</option>
-        </select>
+      {/* PRICE TIERS & CUSTOM RANGE */}
+      <div className="filter-section">
+        <div className="filter-section-label">
+          <DollarSign size={13} />
+          <span>Price</span>
+        </div>
+
+        <div className="price-tier-grid">
+          {PRICE_TIERS.map((tier) => (
+            <button
+              type="button"
+              key={tier.label}
+              className={`price-tier-pill ${isTierActive(tier) ? "active" : ""}`}
+              onClick={() =>
+                setFilters({
+                  ...filters,
+                  minPrice: tier.min,
+                  maxPrice: tier.max,
+                })
+              }
+            >
+              {tier.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="price-custom-row">
+          <div className="price-input-box">
+            <span>$</span>
+            <input
+              type="number"
+              min="0"
+              placeholder="Min"
+              value={filters.minPrice}
+              onChange={(e) => setFilters({ ...filters, minPrice: e.target.value })}
+            />
+          </div>
+          <span className="price-dash">–</span>
+          <div className="price-input-box">
+            <span>$</span>
+            <input
+              type="number"
+              min="0"
+              placeholder="Max"
+              value={filters.maxPrice}
+              onChange={(e) => setFilters({ ...filters, maxPrice: e.target.value })}
+            />
+          </div>
+        </div>
       </div>
     </aside>
   );

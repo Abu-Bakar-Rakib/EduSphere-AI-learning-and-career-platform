@@ -1,124 +1,263 @@
-/* ================= FILTER PANEL (THEME AWARE) ================= */
+/* ==========================================================================
+   Filters.css — Modern Minimalist Sidebar Filter Panel
+   ========================================================================== */
 
-.filters {
-  /* Use Surface for the card background (White in Light, Dark in Dark) */
-  background: var(--bg-surface);
-  
-  /* Use Muted for the border (Light Grey in Light, Lighter Navy in Dark) */
-  border: 1px solid var(--bg-muted);
-  
-  padding: 24px;
+.filters-panel {
+  background: var(--bg-surface, #ffffff);
+  border: 1px solid var(--border-light, #e2e8f0);
   border-radius: 16px;
+  padding: 20px;
   width: 100%;
-  height: fit-content;
-  
-  /* Main text color */
-  color: var(--text-main);
-
+  color: var(--text-main, #0f172a);
   display: flex;
   flex-direction: column;
   gap: 20px;
-
-  /* Shadow works well in both, but you can make it subtler if needed */
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  box-sizing: border-box;
 }
 
-/* --- Typography --- */
-.filters h3 {
-  font-size: 1.1rem;
+body.dark .filters-panel,
+[data-theme="dark"] .filters-panel {
+  background: #0c152b;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-light, #e2e8f0);
+}
+
+body.dark .filters-header,
+[data-theme="dark"] .filters-header {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.filters-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-main, #0f172a);
+}
+
+body.dark .filters-title,
+[data-theme="dark"] .filters-title {
+  color: #f8fafc;
+}
+
+.filters-title h3 {
+  margin: 0;
+  font-size: 0.98rem;
   font-weight: 700;
-  margin-bottom: 4px;
-  
-  color: var(--text-main); /* Theme-aware text */
-  border-bottom: 1px solid var(--bg-muted); /* Theme-aware border */
-  
-  padding-bottom: 16px;
+  letter-spacing: -0.01em;
 }
 
-.filters label {
-  font-size: 0.85rem;
+.filters-reset-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #ef4444;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--text-muted); /* Muted text variable */
-  margin-bottom: -10px;
-  display: block;
-}
-
-/* --- Inputs & Selects --- */
-.filters input,
-.filters select {
-  width: 100%;
-  padding: 12px 16px;
-  
-  border-radius: 10px;
-  border: 1px solid var(--bg-muted);
-  
-  /* Input BG: Uses Main BG (Usually darker than surface in "cut-out" designs) */
-  background: var(--bg-main); 
-  color: var(--text-main);
-  
-  font-size: 0.95rem;
-  font-family: inherit;
-  outline: none;
-  transition: all 0.2s ease-in-out;
-}
-
-/* Hover & Focus States */
-.filters input:hover,
-.filters select:hover {
-  /* We can use the text-muted color for a slightly darker border on hover */
-  border-color: var(--text-muted);
-}
-
-.filters input:focus,
-.filters select:focus {
-  border-color: var(--primary); /* Uses your Sky Blue variable */
-  
-  /* We use the primary variable, but with opacity for the ring */
-  /* Note: CSS variables inside rgba() is tricky, so we stick to a solid color or opacity property 
-     or just use the primary color directly for the shadow if your variable is a hex code */
-  box-shadow: 0 0 0 3px var(--bg-muted); 
-  transform: translateY(-1px);
-}
-
-/* --- Custom Select Arrow (Theme Aware) --- */
-.filters select {
-  appearance: none;
   cursor: pointer;
-  
-  /* Linear Gradient supports CSS variables! */
-  background-image: 
-    linear-gradient(45deg, transparent 50%, var(--primary) 50%),
-    linear-gradient(135deg, var(--primary) 50%, transparent 50%);
-    
-  background-position: 
-    calc(100% - 20px) calc(50%),
-    calc(100% - 15px) calc(50%);
-  background-size: 5px 5px;
-  background-repeat: no-repeat;
+  padding: 3px 6px;
+  border-radius: 6px;
+  transition: background 0.15s ease;
 }
 
-/* --- Price Group (Side-by-Side Layout) --- */
-.price-group {
+.filters-reset-link:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* ================= SECTIONS ================= */
+.filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-section-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted, #64748b);
+}
+
+/* Category List */
+.filter-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.filter-cat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-secondary, #475569);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+body.dark .filter-cat-item,
+[data-theme="dark"] .filter-cat-item {
+  color: #94a3b8;
+}
+
+.filter-cat-item:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+body.dark .filter-cat-item:hover,
+[data-theme="dark"] .filter-cat-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #f8fafc;
+}
+
+.filter-cat-item .cat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid #cbd5e1;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+body.dark .filter-cat-item .cat-dot,
+[data-theme="dark"] .filter-cat-item .cat-dot {
+  border-color: #475569;
+}
+
+.filter-cat-item.active {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #4338ca;
+  font-weight: 600;
+}
+
+body.dark .filter-cat-item.active,
+[data-theme="dark"] .filter-cat-item.active {
+  background: rgba(99, 102, 241, 0.14);
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+}
+
+.filter-cat-item.active .cat-dot {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+}
+
+/* Price Tiers */
+.price-tier-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 7px;
 }
 
-.price-group input {
-  padding: 10px;
+.price-tier-pill {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
   text-align: center;
 }
 
-/* Placeholder styling */
-::placeholder {
-  color: var(--text-muted);
-  opacity: 0.7;
+body.dark .price-tier-pill,
+[data-theme="dark"] .price-tier-pill {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
 }
 
-/* Number input arrows removal */
-input::-webkit-outer-spin-button,
-input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+.price-tier-pill:hover {
+  border-color: #818cf8;
+  color: #4f46e5;
+}
+
+.price-tier-pill.active {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff !important;
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25);
+}
+
+/* Custom Min / Max Inputs */
+.price-custom-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.price-input-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: border-color 0.2s ease;
+}
+
+body.dark .price-input-box,
+[data-theme="dark"] .price-input-box {
+  background: #070b14;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.price-input-box:focus-within {
+  border-color: #4f46e5;
+}
+
+.price-input-box span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.price-input-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-main, #0f172a);
+  font-size: 0.84rem;
+  font-weight: 500;
+  outline: none;
+  padding: 0;
+}
+
+body.dark .price-input-box input,
+[data-theme="dark"] .price-input-box input {
+  color: #f8fafc;
+}
+
+.price-dash {
+  color: #94a3b8;
+  font-weight: 600;
 }

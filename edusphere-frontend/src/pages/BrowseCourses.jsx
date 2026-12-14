@@ -1,9 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
-import { BookOpen, X, SlidersHorizontal, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  BookOpen,
+  X,
+  SlidersHorizontal,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  Sparkles,
+  LayoutGrid,
+  List as ListIcon,
+  ArrowUpDown
+} from "lucide-react";
 import CourseCard from "../components/CourseCard";
 import Filters from "../components/Filters";
-import { fetchCourses } from "../services/courseService";
+import { fetchCourses, fetchCategories } from "../services/courseService";
 import "./browseCourses.css";
 
 function BrowseCourses() {
@@ -14,10 +25,14 @@ function BrowseCourses() {
   const initialCategory = searchParams.get("category") || "";
 
   const [courses, setCourses] = useState([]);
+  const [categories, setCategories] = useState([]);
   const [page, setPage] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [localSearch, setLocalSearch] = useState(searchQuery);
+  const [viewMode, setViewMode] = useState("grid"); // 'grid' | 'list'
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const [filters, setFilters] = useState({
     category: initialCategory,
@@ -25,6 +40,16 @@ function BrowseCourses() {
     maxPrice: "",
     sort: "",
   });
+
+  useEffect(() => {
+    fetchCategories()
+      .then((data) => setCategories(Array.isArray(data) ? data : []))
+      .catch(() => setCategories([]));
+  }, []);
+
+  useEffect(() => {
+    setLocalSearch(searchQuery);
+  }, [searchQuery]);
 
   // Sync category param with filters
   useEffect(() => {
@@ -69,7 +94,21 @@ function BrowseCourses() {
     }
   };
 
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    const params = new URLSearchParams(searchParams);
+    if (localSearch.trim()) {
+      params.set("search", localSearch.trim());
+    } else {
+      params.delete("search");
+      params.delete("q");
+    }
+    setPage(0);
+    navigate(`/browse${params.toString() ? `?${params.toString()}` : ""}`);
+  };
+
   const handleClearSearch = () => {
+    setLocalSearch("");
     const params = new URLSearchParams(searchParams);
     params.delete("search");
     params.delete("q");
@@ -79,6 +118,7 @@ function BrowseCourses() {
   };
 
   const handleClearFilters = () => {
+    setLocalSearch("");
     setFilters({
       category: "",
       minPrice: "",
@@ -95,21 +135,83 @@ function BrowseCourses() {
 
   return (
     <div className="ed-browse-page">
-      {/* PAGE HEADER */}
-      <div className="ed-browse-header">
-        <div className="ed-browse-header-content">
-          <h1>Explore Courses</h1>
-          <p>
-            Discover high-quality courses taught by expert instructors and upgrade your skills.
-          </p>
+      {/* ================= HERO DISCOVERY HEADER ================= */}
+      <section className="ed-browse-hero">
+        <div className="ed-browse-hero-inner">
+          <div className="ed-hero-top-row">
+            <div className="ed-hero-copy">
+              <span className="ed-catalog-badge">
+                <Sparkles size={13} />
+                <span>CURATED CATALOG • {totalCount || "40+"} COURSES</span>
+              </span>
+              <h1>Explore Courses</h1>
+              <p>
+                Master in-demand engineering, AI, cloud, and design skills with hands-on projects
+                and verified credentials.
+              </p>
+            </div>
+
+            {/* INLINE SEARCH BAR */}
+            <form className="ed-browse-search-box" onSubmit={handleSearchSubmit}>
+              <Search size={17} className="ed-search-icon" />
+              <input
+                type="text"
+                placeholder="Search React, Python, AI, System Design..."
+                value={localSearch}
+                onChange={(e) => setLocalSearch(e.target.value)}
+              />
+              {localSearch && (
+                <button
+                  type="button"
+                  className="ed-search-clear"
+                  onClick={handleClearSearch}
+                  aria-label="Clear search"
+                >
+                  <X size={14} />
+                </button>
+              )}
+              <button type="submit" className="ed-search-submit">
+                Search
+              </button>
+            </form>
+          </div>
+
+          {/* QUICK CATEGORY PILLS */}
+          {categories.length > 0 && (
+            <div className="ed-quick-cats-bar">
+              <button
+                type="button"
+                className={`ed-quick-cat-pill ${filters.category === "" ? "active" : ""}`}
+                onClick={() => {
+                  setFilters({ ...filters, category: "" });
+                  setPage(0);
+                }}
+              >
+                All Courses
+              </button>
+              {categories.map((cat) => (
+                <button
+                  type="button"
+                  key={cat}
+                  className={`ed-quick-cat-pill ${filters.category === cat ? "active" : ""}`}
+                  onClick={() => {
+                    setFilters({ ...filters, category: cat });
+                    setPage(0);
+                  }}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* ACTIVE FILTER TAGS */}
           {hasActiveFilters && (
             <div className="ed-active-filters-row">
-              <span className="ed-filter-label">Active Filters:</span>
+              <span className="ed-filter-label">Active:</span>
               {searchQuery && (
                 <span className="ed-tag-pill">
-                  Search: "{searchQuery}"
+                  Query: "{searchQuery}"
                   <button onClick={handleClearSearch} aria-label="Remove search filter">
                     <X size={12} />
                   </button>
@@ -117,7 +219,7 @@ function BrowseCourses() {
               )}
               {filters.category && (
                 <span className="ed-tag-pill">
-                  Category: {filters.category}
+                  {filters.category}
                   <button
                     onClick={() => {
                       setFilters({ ...filters, category: "" });
@@ -149,84 +251,118 @@ function BrowseCourses() {
                 </span>
               )}
               <button className="ed-btn-reset-filters" onClick={handleClearFilters}>
-                Clear all filters
+                Reset all
               </button>
             </div>
           )}
         </div>
-      </div>
+      </section>
 
-      {/* MAIN TWO-COLUMN CONTAINER */}
+      {/* ================= MAIN TWO-COLUMN CONTAINER ================= */}
       <div className="ed-browse-container">
         {/* SIDEBAR FILTERS */}
-        <aside className="ed-browse-sidebar">
+        <aside className={`ed-browse-sidebar ${mobileFiltersOpen ? "open" : ""}`}>
           <Filters
             filters={filters}
             setFilters={(next) => {
               setPage(0);
               setFilters(next);
             }}
+            onReset={handleClearFilters}
           />
         </aside>
 
         {/* COURSES LIST SECTION */}
         <main className="ed-browse-results">
-          {/* RESULTS BAR */}
+          {/* RESULTS TOOLBAR */}
           <div className="ed-results-bar">
-            <span className="ed-results-count">
-              {loading
-                ? "Searching catalog..."
-                : totalCount === 0
-                ? "0 courses found"
-                : `Showing ${courses.length} of ${totalCount} courses${
-                    searchQuery ? ` for "${searchQuery}"` : ""
-                  }`}
-            </span>
-            <div className="ed-quick-sort">
-              <label htmlFor="ed-sort-select">Sort:</label>
-              <select
-                id="ed-sort-select"
-                value={filters.sort}
-                onChange={(e) => {
-                  setPage(0);
-                  setFilters({ ...filters, sort: e.target.value });
-                }}
+            <div className="ed-results-left">
+              <button
+                type="button"
+                className="ed-mobile-filter-btn"
+                onClick={() => setMobileFiltersOpen((v) => !v)}
               >
-                <option value="">Recommended</option>
-                <option value="price,asc">Price: Low to High</option>
-                <option value="price,desc">Price: High to Low</option>
-              </select>
+                <SlidersHorizontal size={15} />
+                <span>Filters</span>
+              </button>
+              <span className="ed-results-count">
+                {loading
+                  ? "Searching catalog..."
+                  : totalCount === 0
+                  ? "0 courses found"
+                  : `Showing ${courses.length} of ${totalCount} courses`}
+              </span>
+            </div>
+
+            <div className="ed-results-controls">
+              {/* View Switcher */}
+              <div className="ed-view-toggle" role="group" aria-label="View mode">
+                <button
+                  type="button"
+                  className={viewMode === "grid" ? "active" : ""}
+                  onClick={() => setViewMode("grid")}
+                  title="Grid view"
+                  aria-label="Grid view"
+                >
+                  <LayoutGrid size={15} />
+                </button>
+                <button
+                  type="button"
+                  className={viewMode === "list" ? "active" : ""}
+                  onClick={() => setViewMode("list")}
+                  title="Compact list view"
+                  aria-label="List view"
+                >
+                  <ListIcon size={15} />
+                </button>
+              </div>
+
+              {/* Sort Dropdown */}
+              <div className="ed-quick-sort">
+                <ArrowUpDown size={14} className="ed-sort-icon" />
+                <select
+                  id="ed-sort-select"
+                  value={filters.sort}
+                  onChange={(e) => {
+                    setPage(0);
+                    setFilters({ ...filters, sort: e.target.value });
+                  }}
+                >
+                  <option value="">Recommended</option>
+                  <option value="price,asc">Price: Low to High</option>
+                  <option value="price,desc">Price: High to Low</option>
+                </select>
+              </div>
             </div>
           </div>
 
           {loading ? (
-            <div className="ed-courses-grid-loading">
-              <div className="ed-skeleton-card"></div>
-              <div className="ed-skeleton-card"></div>
-              <div className="ed-skeleton-card"></div>
-              <div className="ed-skeleton-card"></div>
-              <div className="ed-skeleton-card"></div>
-              <div className="ed-skeleton-card"></div>
+            <div className="ed-courses-grid">
+              {[...Array(6)].map((_, idx) => (
+                <div key={idx} className="ed-skeleton-card" />
+              ))}
             </div>
           ) : courses.length === 0 ? (
             <div className="ed-no-courses-card">
-              <BookOpen size={48} className="ed-empty-icon" />
+              <div className="ed-empty-icon-wrap">
+                <BookOpen size={36} />
+              </div>
               <h3>
                 {searchQuery
                   ? `No courses found matching "${searchQuery}"`
-                  : "No courses found"}
+                  : "No courses match your filters"}
               </h3>
               <p>
                 {searchQuery
-                  ? "Try checking for spelling errors, using more general keywords (e.g. 'React', 'Python', 'AI'), or clearing price filters."
-                  : "Try adjusting your price range or selecting another category to find available courses."}
+                  ? "Try checking for spelling errors, using broader keywords (e.g. 'React', 'Python', 'AI'), or clearing filters."
+                  : "Try adjusting your price range or selecting another category to explore available courses."}
               </p>
               <button className="ed-btn-primary" onClick={handleClearFilters}>
                 Reset all filters
               </button>
             </div>
           ) : (
-            <div className="ed-courses-grid">
+            <div className={`ed-courses-grid ${viewMode === "list" ? "list-mode" : ""}`}>
               {courses.map((course) => (
                 <CourseCard key={course.courseId || course.id} course={course} />
               ))}
